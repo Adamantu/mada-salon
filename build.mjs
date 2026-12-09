@@ -73,11 +73,29 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ───────── Фигура: линейный рисунок, вместо фото ───────── */
 /* ───────── Разметка ───────── */
+const about = {
+  "LPC массаж": "Аппаратный массаж: вакуум и ролики разминают ткани и разгоняют кровь и лимфу. Помогает сгладить «апельсиновую корку», убрать отёчность и сделать кожу плотнее.",
+  "Мадеротерапия": "Ручной массаж деревянными валиками и чашами. Разбивает жировые уплотнения, запускает отток лишней жидкости и помогает чётче обозначить контуры тела.",
+  "Вакуумный массаж": "Вакуумные насадки мягко втягивают кожу и усиливают кровоток в тканях. Помогает при целлюлите и отёках, выравнивает рельеф кожи.",
+  "Субдермальный массаж": "Глубокий аппаратный массаж, который работает с подкожным слоем. Разрабатывает плотные участки жировой ткани и улучшает рельеф кожи.",
+  "Лазерный липолиз": "Лазер малой мощности воздействует на жировые клетки и помогает им отдать содержимое. Уменьшает локальные жировые отложения на животе, бёдрах и боках.",
+  "РФ лифтинг тела": "Радиочастотный ток прогревает глубокие слои кожи и запускает выработку собственного коллагена. Кожа подтягивается, становится плотнее и упруже.",
+  "Ультразвуковая кавитация": "Ультразвук создаёт в жировой ткани микропузырьки, которые разрушают оболочки жировых клеток. Организм выводит их естественным путём, и объёмы в проблемных зонах уменьшаются.",
+  "Точечный лифтинг": "Прицельная работа по отдельным зонам, где кожа потеряла упругость. Подтягивает контур и улучшает тонус кожи.",
+  "Миостимуляция": "Лёгкие электрические импульсы заставляют мышцы сокращаться, как при тренировке. Укрепляет мышцы, улучшает тонус и форму тела.",
+  "Прессотерапия": "Воздушные манжеты волнами сжимают ткани и гонят лимфу. Снимает отёки и тяжесть в ногах, ускоряет вывод лишней жидкости.",
+  "Фитотерапия": "Травяные составы и тепло расслабляют тело и ускоряют обмен веществ. Помогает снять отёчность и подготовить кожу к другим процедурам.",
+  "Обёртывание": "Питательный состав под плёнкой прогревает кожу и усиливает своё действие. Выводит лишнюю жидкость, смягчает и разглаживает кожу.",
+  "Виски-пеленание (бандажное обёртывание)": "Бинты, пропитанные активным составом, плотно облегают тело. Хорошо снимает отёчность, помогает уменьшить объёмы и подтягивает кожу.",
+  "Бразильская попка": "Комплекс процедур для ягодиц. Подтягивает кожу, подчёркивает форму и улучшает упругость.",
+  "Микровейв": "Микроволны прогревают глубокие слои и воздействуют на жировые отложения. Подтягивает кожу и уменьшает локальные объёмы."
+};
+for (const [n] of procedures) if (!about[n]) throw new Error('Нет описания: ' + n);
 const procRows = procedures.map(([n, dur, one, inCourse, cnt, total], i) => {
   const off = Math.round((1 - inCourse / one) * 100);
   return `
         <tr data-reveal style="--i:${i % 4}">
-          <th scope="row"><span class="p-name">${esc(n)}</span><span class="p-dur">${esc(dur)}</span></th>
+          <th scope="row"><span class="p-name">${esc(n)}</span><span class="p-dur">${esc(dur)}</span><span class="p-desc">${esc(about[n])}</span></th>
           <td data-label="За 1 процедуру"><span class="n">${money(one)}</span></td>
           <td data-label="В курсе"><span class="n">${money(inCourse)}</span><span class="pill">−${off}%</span></td>
           <td data-label="Сеансов в курсе"><span class="n">${cnt}</span></td>
@@ -150,17 +168,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1;letter-spacing:-
 /* шапка */
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.stuck{border-bottom-color:color-mix(in srgb,var(--line) 55%,transparent)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
-.logo{font:500 1.9rem/1 var(--serif);letter-spacing:.02em;text-decoration:none}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.logo{display:block;text-decoration:none}
+.logo img{display:block;height:72px;width:auto}
 .top nav{display:flex;gap:32px}
 .top nav a{font-size:.92rem;font-weight:500;text-decoration:none;position:relative;padding:6px 0}
 .top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
 .top .btn{min-height:42px;padding:0 20px;font-size:.88rem}
 @media (hover:hover) and (pointer:fine){.top nav a:hover::after{transform:scaleX(1)}}
-@media (max-width:760px){.top nav{display:none}}
+@media (max-width:760px){.top nav{display:none}.top .wrap{height:72px}.logo img{height:58px}}
 
 /* hero */
-.hero{position:relative;min-height:min(820px,calc(100svh - 68px));display:flex;align-items:center;padding:48px 0 40px;isolation:isolate;overflow:hidden}
+.hero{position:relative;min-height:min(820px,calc(100svh - 84px));display:flex;align-items:center;padding:48px 0 40px;isolation:isolate;overflow:hidden}
 .hero>.wrap{width:var(--wrap)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px}
 .hero-links{grid-column:1/-1}
@@ -216,6 +235,7 @@ tbody td{text-align:right;padding:20px 16px;border-bottom:1px solid color-mix(in
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .p-name{display:block;font:500 1.4rem/1.15 var(--serif);max-width:24ch}
 .p-dur{display:block;margin-top:4px;font:italic 400 .98rem/1.2 var(--serif);color:var(--muted)}
+.p-desc{display:block;margin-top:10px;max-width:46ch;font:400 .92rem/1.55 var(--sans);color:var(--muted);white-space:normal}
 .n{font:500 1.5rem/1 var(--serif)}
 .n-strong{color:var(--wine);font-weight:600}
 .pill{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:999px;background:var(--rose);color:var(--wine-deep);font:700 .74rem/1.3 var(--sans);vertical-align:middle;font-feature-settings:"lnum" 1}
@@ -292,7 +312,7 @@ details[open] summary::after{transform:translateY(2px) rotate(225deg)}
 
 footer{padding:36px 0 44px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
-footer b{font:500 1.4rem/1 var(--serif);color:var(--ink)}
+footer img{display:block;height:72px;width:auto}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -345,7 +365,7 @@ const html = `<!DOCTYPE html>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Mada — наверх">Mada</a>
+    <a class="logo" href="#top" aria-label="Mada — наверх"><img src="mada-logo.webp" alt="Mada — центр красоты и коррекции фигуры" width="1000" height="561"></a>
     <nav aria-label="Разделы">
       <a href="#procedures">Процедуры</a>
       <a href="#courses">Курсы</a>
@@ -436,8 +456,8 @@ const html = `<!DOCTYPE html>
 
 <footer>
   <div class="wrap">
-    <b>Mada</b>
-    <span>Салон красоты. Процедуры назначаются индивидуально.</span>
+    <img src="mada-logo.webp" alt="Mada" width="1000" height="561" loading="lazy">
+    <span>Процедуры назначаются индивидуально. Есть противопоказания, нужна консультация специалиста.</span>
   </div>
 </footer>
 <script>${js}</script>
