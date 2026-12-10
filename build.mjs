@@ -8,7 +8,7 @@ const CUR = '₸';
 
 // [название, длительность, цена за 1, цена в курсе, сеансов в курсе, цена курса]
 const procedures = [
-  ['LPC массаж', '35 минут', 15000, 12000, 10, 120000],
+  ['LPG массаж', '35 минут', 15000, 12000, 10, 120000],
   ['Мадеротерапия', '60 минут', 20000, 15000, 10, 150000],
   ['Вакуумный массаж', '30–40 минут', 10000, 8000, 5, 40000],
   ['Субдермальный массаж', '30–40 минут', 10000, 8000, 5, 40000],
@@ -38,17 +38,17 @@ const courses = [
     inc: ['Кавитация', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
   { n: 'Антицеллюлитный', term: '15 сеансов', count: '30–35 процедур', old: 240000, off: 30, price: 168000,
     note: 'Процедуры проводятся на ноги и ягодицы',
-    inc: ['LPC массаж', 'кавитация', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
+    inc: ['LPG массаж', 'кавитация', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
   { n: 'Прощай пивной животик', term: '12 сеансов', old: 220000, off: 15, price: 187000,
     inc: ['Прессотерапия', 'кавитация', 'миостимуляция', 'фитотерапия', 'обёртывание', 'лазерный липолиз', 'вакуумный массаж', 'горячий вакуум', 'микровэйв', 'роликовый массаж'] },
   { n: 'Восстановление после родов', term: '15 сеансов', count: '45 процедур', old: 240000, off: 20, price: 192000,
-    inc: ['LPC массаж', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг', 'микровейв', 'кавитация', 'РФ лифтинг тела'] },
+    inc: ['LPG массаж', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг', 'микровейв', 'кавитация', 'РФ лифтинг тела'] },
   { n: 'Интенсив', term: '15 дней', count: '45 процедур', old: 240000, off: 15, price: 204000,
-    inc: ['LPC массаж', 'кавитация', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
+    inc: ['LPG массаж', 'кавитация', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
   { n: 'Супер микс', term: '20 дней', count: '60 процедур', old: 320000, off: 20, price: 256000,
-    inc: ['LPC массаж', 'кавитация', 'микровейв', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
+    inc: ['LPG массаж', 'кавитация', 'микровейв', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
   { n: 'Идеальное тело', term: '30 дней', count: '90 процедур', old: 480000, off: 30, price: 336000,
-    inc: ['LPC массаж', 'кавитация', 'микровейв', 'мадеротерапия', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
+    inc: ['LPG массаж', 'кавитация', 'микровейв', 'мадеротерапия', 'прессотерапия', 'миостимуляция', 'лазерный липолиз', 'РФ лифтинг тела', 'фитотерапия', 'обёртывание', 'вакуумный массаж', 'субдермальный массаж', 'точечный лифтинг'] },
   { n: 'VIP', term: '3 календарных месяца посещений', note: '5 дней в неделю', old: 1440000, off: 70, price: 432000, vip: true },
 ];
 
@@ -74,7 +74,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 /* ───────── Фигура: линейный рисунок, вместо фото ───────── */
 /* ───────── Разметка ───────── */
 const about = {
-  "LPC массаж": "Аппаратный массаж: вакуум и ролики разминают ткани и разгоняют кровь и лимфу. Помогает сгладить «апельсиновую корку», убрать отёчность и сделать кожу плотнее.",
+  "LPG массаж": "Аппаратный массаж: вакуум и ролики разминают ткани и разгоняют кровь и лимфу. Помогает сгладить «апельсиновую корку», убрать отёчность и сделать кожу плотнее.",
   "Мадеротерапия": "Ручной массаж деревянными валиками и чашами. Разбивает жировые уплотнения, запускает отток лишней жидкости и помогает чётче обозначить контуры тела.",
   "Вакуумный массаж": "Вакуумные насадки мягко втягивают кожу и усиливают кровоток в тканях. Помогает при целлюлите и отёках, выравнивает рельеф кожи.",
   "Субдермальный массаж": "Глубокий аппаратный массаж, который работает с подкожным слоем. Разрабатывает плотные участки жировой ткани и улучшает рельеф кожи.",
@@ -98,7 +98,7 @@ const procRows = procedures.map(([n, dur, one, inCourse, cnt, total], i) => {
           <th scope="row"><span class="p-name">${esc(n)}</span><span class="p-dur">${esc(dur)}</span><span class="p-desc">${esc(about[n])}</span></th>
           <td data-label="За 1 процедуру"><span class="n">${money(one)}</span></td>
           <td data-label="В курсе"><span class="n">${money(inCourse)}</span><span class="pill">−${off}%</span></td>
-          <td data-label="Сеансов в курсе"><span class="n">${cnt}</span></td>
+          <td data-label="Кол-во сеансов за курс"><span class="n">${cnt}</span></td>
           <td data-label="Цена курса"><span class="n n-strong">${money(total)}</span></td>
         </tr>`;
 }).join('');
@@ -109,9 +109,8 @@ const ordered = [...sorted.filter((c) => !c.vip), ...sorted.filter((c) => c.vip)
 
 const courseRows = ordered.map((c, i) => {
   const meta = [c.term, c.count].filter(Boolean).join(' · ');
-  const incl = c.inc
-    ? `<details><summary><span>Что входит</span></summary><ul class="inc">${c.inc.map((x) => `<li>${esc(cap(x))}</li>`).join('')}</ul></details>`
-    : '';
+  const incl = c.inc ? `<p class="c-desc">${esc(cap(c.inc.join(', ')))}. Процедуры назначаются индивидуально.</p>`
+    : c.vip ? '<p class="c-desc">Процедуры назначаются индивидуально.</p>' : '';
   const note = c.note ? `<p class="c-note">${esc(c.note)}</p>` : '';
   const old = c.old ? `<span class="was">вместо ${money(c.old)}</span><span class="pill">−${c.off}%</span>` : '';
   return `
@@ -128,6 +127,8 @@ const unlRows = unlimited.map((u, i) => `
             <p class="r-label">${esc(u.p)} —</p>
             <p class="r-price"><span class="now" data-count="${u.price}">${money(u.price)}</span><span class="was">вместо ${money(u.was)}</span></p>
           </li>`).join('');
+
+const unlInc = ['миостимуляция', 'кавитация', 'микровейв', 'прессотерапия', 'вакуумный массаж', 'субдермальный массаж', 'LPG массаж', 'точечный лифтинг', 'РФ лифтинг', 'фитотерапия', 'обёртывание', 'спа капсула'];
 
 const maxOff = Math.max(...courses.map((c) => c.off || 0));
 
@@ -219,7 +220,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1;letter-spacing:-
 
 /* секции */
 section.block{padding:clamp(72px,10vw,128px) 0}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 56px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:24px 40px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
 .sec-head h2{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:400;letter-spacing:-.02em}
 .sec-head p{color:var(--muted);max-width:44ch;justify-self:end}
 @media (max-width:860px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}}
@@ -277,14 +278,10 @@ tbody tr{transition:background-color .2s}
 .course{padding-top:20px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 .course .now{font-size:clamp(2.3rem,4vw,3.2rem)}
 .course .pill{margin:0}
-details{margin-top:8px}
-summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.88rem;font-weight:600;color:var(--wine);border-radius:6px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease-out)}
-details[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.inc{list-style:none;padding:2px 0 10px;display:flex;flex-wrap:wrap;gap:6px;animation:fade .3s var(--ease-out)}
-.inc li{padding:5px 12px;border-radius:999px;background:var(--bg);font-size:.82rem;line-height:1.35}
-@keyframes fade{from{opacity:0;transform:translateY(-4px)}}
+.c-desc{margin-top:10px;font:400 .92rem/1.55 var(--sans);color:var(--muted)}
+.c-desc b{font-weight:700;color:var(--ink)}
+.unl-info{margin-top:clamp(28px,4vw,44px)}
+.u-lead{font:500 1.05rem/1.5 var(--sans);color:var(--ink)}
 .row,.course{transition:transform .35s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.row:hover,.course:hover{transform:translateX(6px)}}
 .hero-art,.poster-art,.cta-art{position:absolute;right:0;bottom:0;pointer-events:none;z-index:0}
@@ -349,7 +346,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mada — коррекция фигуры: процедуры и курсы</title>
-<meta name="description" content="Салон красоты Mada: ${procedures.length} процедур для коррекции фигуры — LPC массаж, кавитация, лазерный липолиз, РФ-лифтинг. Курсы со скидкой до ${maxOff}% и безлимит от месяца.">
+<meta name="description" content="Салон красоты Mada: ${procedures.length} процедур для коррекции фигуры — LPG массаж, кавитация, лазерный липолиз, РФ-лифтинг. Курсы со скидкой до ${maxOff}% и безлимит от месяца.">
 <meta name="theme-color" content="#f7ecec">
 <meta property="og:title" content="Mada — коррекция фигуры">
 <meta property="og:description" content="Процедуры по отдельности и курсами со скидкой до ${maxOff}%. Безлимит от месяца.">
@@ -382,7 +379,7 @@ const html = `<!DOCTYPE html>
     <div class="wrap">
       <div class="hero-copy">
         <h1 id="h1">Коррекция фигуры <em>в салоне Mada</em></h1>
-        <p class="lead">LPC массаж, кавитация, лазерный липолиз, РФ лифтинг и ещё ${procedures.length - 4} процедур. По одной или курсом со скидкой до ${maxOff}%.</p>
+        <p class="lead">LPG массаж, кавитация, лазерный липолиз, РФ лифтинг и ещё ${procedures.length - 4} процедур. По одной или курсом со скидкой до ${maxOff}%.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#book">Записаться</a>
           <a class="btn btn-ghost" href="#procedures">Смотреть цены</a>
@@ -399,18 +396,18 @@ const html = `<!DOCTYPE html>
   <section class="block" id="procedures" aria-labelledby="h-proc">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <h2 id="h-proc">Процедуры</h2>
+        <h2 id="h-proc">Аппаратная коррекция<br>фигуры</h2>
         <p>Цена за одну процедуру и цена, если вы берёте курс. Чем больше сеансов, тем выгоднее.</p>
       </div>
       <div class="table-wrap">
         <table>
-          <caption class="sr">Процедуры по коррекции фигуры: цены за одну процедуру и в курсе</caption>
+          <caption class="sr">Аппаратная коррекция фигуры: цены за одну процедуру и в курсе</caption>
           <thead>
             <tr>
               <th scope="col">Процедура</th>
               <th scope="col">Цена за 1 процедуру</th>
               <th scope="col">Цена при покупке курса</th>
-              <th scope="col">Мин. курс, сеансов</th>
+              <th scope="col">Кол-во сеансов за курс</th>
               <th scope="col">Цена за курс</th>
             </tr>
           </thead>
@@ -439,6 +436,10 @@ const html = `<!DOCTYPE html>
       <div class="poster-grid">
         <ol class="rows">${unlRows}
         </ol>
+        <div class="unl-info" data-reveal>
+          <p class="u-lead">Месячный абонемент в наш Центр. Посещение 3 раза в неделю, по 3 процедуры в день. По времени 1,5 часа.</p>
+          <p class="c-desc"><b>Курс включает:</b> ${esc(unlInc.join(', '))}. Процедуры назначаются индивидуально.</p>
+        </div>
       </div>
     </div>
   </section>
