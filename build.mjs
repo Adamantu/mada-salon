@@ -66,6 +66,9 @@ for (const c of courses)
   if (c.off && Math.round(c.old * (1 - c.off / 100)) !== c.price) throw new Error(`Курс «${c.n}»: скидка не сходится`);
 
 /* ───────── Хелперы ───────── */
+const WA = '77000800845'; // +7 700 080 0845
+const qa = (s) => esc(s).replace(/"/g, '&quot;');
+const WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.27-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.12c-.25.7-1.45 1.34-2 1.4-.52.06-1.17.09-1.9-.12a17 17 0 0 1-1.72-.64c-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.12s.78-2.2 1.05-2.5c.28-.3.6-.38.8-.38h.58c.19 0 .43-.07.67.5.25.6.85 2.08.92 2.23.08.15.12.33.02.52-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.14 1 2.1 1.32 2.4 1.47.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.76.83 2.06.98.3.15.5.23.57.35.08.13.08.73-.17 1.43Z"/></svg>';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const num = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' '); // 15 000 с узким пробелом
 const money = (n) => `${num(n)}${CUR ? ' ' + CUR : ''}`;
@@ -91,11 +94,15 @@ const about = {
   "Микровейв": "Микроволны прогревают глубокие слои и воздействуют на жировые отложения. Подтягивает кожу и уменьшает локальные объёмы."
 };
 for (const [n] of procedures) if (!about[n]) throw new Error('Нет описания: ' + n);
+const ses = (n) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'сеанс' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'сеанса' : 'сеансов');
+const pick = (id, group, name, opt, price, label) =>
+  `<button class="pick" type="button" aria-pressed="false" data-id="${id}" data-group="${group}" data-name="${qa(name)}" data-opt="${qa(opt)}" data-price="${price}">${label}</button>`;
 const procRows = procedures.map(([n, dur, one, inCourse, cnt, total], i) => {
   const off = Math.round((1 - inCourse / one) * 100);
   return `
         <tr data-reveal style="--i:${i % 4}">
-          <th scope="row"><span class="p-name">${esc(n)}</span><span class="p-dur">${esc(dur)}</span>${Array.isArray(about[n]) ? `<ul class="p-list">${about[n].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<span class="p-desc">${esc(about[n])}</span>`}</th>
+          <th scope="row"><span class="p-name">${esc(n)}</span><span class="p-dur">${esc(dur)}</span>${Array.isArray(about[n]) ? `<ul class="p-list">${about[n].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<span class="p-desc">${esc(about[n])}</span>`}
+            <span class="p-pick">${pick('p' + i + 'a', 'p' + i, n, '1 процедура', one, 'Выбрать 1 процедуру')}${pick('p' + i + 'b', 'p' + i, n, 'курс, ' + ses(cnt), total, 'Выбрать курс · ' + ses(cnt))}</span></th>
           <td data-label="За 1 процедуру"><span class="n">${money(one)}</span></td>
           <td data-label="В курсе"><span class="n">${money(inCourse)}</span><span class="pill">−${off}%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">${cnt}</span></td>
@@ -119,6 +126,7 @@ const courseRows = ordered.map((c, i) => {
           ${note}
           <p class="r-price"><span class="now">${money(c.price)}</span>${old}</p>
           ${incl}
+          ${pick('c' + i, 'c' + i, c.n, meta, c.price, '<span class="t-off">Выбрать</span><span class="t-on">Выбрано</span>')}
         </li>`;
 }).join('');
 
@@ -126,6 +134,7 @@ const unlRows = unlimited.map((u, i) => `
           <li class="row" data-reveal style="--i:${i}">
             <p class="r-label">${esc(u.p)} —</p>
             <p class="r-price"><span class="now" data-count="${u.price}">${money(u.price)}</span><span class="was">вместо ${money(u.was)}</span></p>
+            ${pick('u' + i, 'u' + i, 'Безлимит', u.p, u.price, '<span class="t-off">Выбрать</span><span class="t-on">Выбрано</span>')}
           </li>`).join('');
 
 const unlInc = ['миостимуляция', 'кавитация', 'микровейв', 'прессотерапия', 'вакуумный массаж', 'субдермальный массаж', 'LPG массаж', 'точечный лифтинг', 'РФ лифтинг', 'фитотерапия', 'обёртывание', 'спа капсула'];
@@ -305,10 +314,44 @@ tbody tr{transition:background-color .2s}
   .cta-art{height:46%;opacity:.3}
 }
 
+/* выбор и корзина */
+.pick{font:600 .84rem/1.2 var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s,color .2s}
+.pick:active{transform:scale(.97)}
+.pick[aria-pressed="true"]{background:var(--wine);color:#fff}
+.pick .t-on,.pick[aria-pressed="true"] .t-off{display:none}
+.pick[aria-pressed="true"] .t-on{display:inline}
+.pick[aria-pressed="true"]::before{content:"✓ "}
+@media (hover:hover) and (pointer:fine){.pick:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--wine) 10%,transparent)}}
+.p-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.course>.pick,.row>.pick{margin-top:12px}
+tbody tr.sel{background:color-mix(in srgb,var(--peach) 60%,transparent)}
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:60;padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);box-shadow:0 -10px 30px rgba(86,16,38,.08);transform:translateY(0);transition:transform .45s var(--ease-out)}
+.cart[hidden]{display:block;transform:translateY(110%);visibility:hidden;transition:transform .45s var(--ease-out),visibility 0s .45s}
+.cart-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.cart-sum{display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);text-align:left;padding:0}
+.cart-count{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--rose);color:var(--wine-deep);font:700 .85rem/1 var(--sans)}
+.cart-total{font:600 1.7rem/1 var(--serif);color:var(--wine)}
+.cart-more{font-size:.8rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.cart-panel{max-height:46vh;overflow:auto;padding:18px 0 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.cart-panel[hidden]{display:none}
+.cart-list{list-style:none;padding:0;display:grid;gap:2px}
+.cart-list li{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:8px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 55%,transparent)}
+.cart-list .ci{min-width:0}
+.cart-list b{font-weight:600}
+.cart-list small{display:block;color:var(--muted)}
+.cart-list .cp{white-space:nowrap;font:500 1.15rem/1 var(--serif)}
+.cart-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}
+.cart-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 0 14px;font-size:.8rem;color:var(--muted)}
+.cart-foot button{border:0;background:none;color:var(--wine);font:600 .8rem/1 var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+body.has-cart{padding-bottom:92px}
+@media (max-width:560px){.cart-total{font-size:1.45rem}.cart-bar .btn{padding:0 18px;font-size:.88rem}.cart-more{display:none}}
+
 /* запись */
 .cta{position:relative;overflow:hidden;text-align:center;isolation:isolate}
 .cta h2{font-size:clamp(2.8rem,7vw,5.6rem);font-weight:400;letter-spacing:-.02em}
 .cta p{max-width:40ch;margin:22px auto 34px;color:var(--muted);font-size:1.1rem}
+.cta .cta-tel{margin:18px auto 0;font-size:1rem}
+.cta .cta-tel a{text-underline-offset:4px}
 
 footer{padding:36px 0 44px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
@@ -335,6 +378,34 @@ const countUp=el=>{
   requestAnimationFrame(tick);
 };
 const show=el=>{el.classList.add('in');if(!calm)el.querySelectorAll('[data-count]').forEach(countUp)};
+const WA='${WA}';
+const sel=new Map();
+const cart=document.getElementById('cart'),list=document.getElementById('cart-list'),panel=document.getElementById('cart-panel'),sumBtn=document.getElementById('cart-sum'),wa=document.getElementById('cart-wa');
+const plain=n=>fmt(n).replace(/\u202f/g,' ');
+const render=()=>{
+  const all=[...sel.values()],total=all.reduce((a,x)=>a+x.price,0);
+  document.querySelectorAll('.pick').forEach(b=>{const on=sel.has(b.dataset.id);b.setAttribute('aria-pressed',on);const r=b.closest('tr');if(r)r.classList.toggle('sel',!!r.querySelector('.pick[aria-pressed="true"]'))});
+  cart.hidden=!all.length;document.body.classList.toggle('has-cart',all.length>0);
+  document.getElementById('cart-count').textContent=all.length;
+  document.getElementById('cart-total').textContent=fmt(total);
+  list.innerHTML='';
+  all.forEach(x=>{const li=document.createElement('li');li.innerHTML='<span class="ci"><b></b><small></small></span><span class="cp"></span><button class="cart-x" type="button" aria-label="Убрать">×</button>';
+    li.querySelector('b').textContent=x.name;li.querySelector('small').textContent=x.opt;li.querySelector('.cp').textContent=fmt(x.price);
+    li.querySelector('.cart-x').onclick=()=>{sel.delete(x.id);render()};list.appendChild(li)});
+  const msg='Здравствуйте! Хочу записаться в Mada.'+(all.length?'\\n\\nВыбрано:\\n'+all.map((x,i)=>(i+1)+'. '+x.name+' — '+x.opt+' — '+plain(x.price)).join('\\n')+'\\n\\nИтого по прайсу: '+plain(total):'');
+  wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  if(!all.length){panel.hidden=true;sumBtn.setAttribute('aria-expanded','false')}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.pick');if(!b)return;
+  const d=b.dataset,was=sel.has(d.id);
+  sel.forEach((v,k)=>{if(v.group===d.group)sel.delete(k)});
+  if(!was)sel.set(d.id,{id:d.id,group:d.group,name:d.name,opt:d.opt,price:+d.price});
+  render();
+});
+sumBtn.onclick=()=>{const o=panel.hidden;panel.hidden=!o;sumBtn.setAttribute('aria-expanded',o)};
+document.getElementById('cart-clear').onclick=()=>{sel.clear();render()};
+render();
 const items=document.querySelectorAll('[data-reveal],[data-draw]');
 if(calm||!('IntersectionObserver' in window)){items.forEach(e=>e.classList.add('in'))}
 else{
@@ -452,8 +523,8 @@ const html = `<!DOCTYPE html>
     <div class="wrap">
       <h2 id="h-book">Запишитесь в Mada</h2>
       <p>Напишите нам — подскажем, какие процедуры и какой курс подойдут именно вам.</p>
-      <!-- TODO: заменить на реальный контакт (WhatsApp / Instagram / телефон) -->
-      <a class="btn btn-primary" href="mailto:hello@mada.example">Написать в Mada</a>
+      <a class="btn btn-primary" href="https://wa.me/${WA}?text=${encodeURIComponent('Здравствуйте! Хочу записаться в Mada.')}" target="_blank" rel="noopener">${WA_ICON} Написать в WhatsApp</a>
+      <p class="cta-tel"><a href="tel:+${WA}">+7 700 080 0845</a></p>
     </div>
   </section>
 </main>
@@ -464,6 +535,18 @@ const html = `<!DOCTYPE html>
     <span>Процедуры назначаются индивидуально. Есть противопоказания, нужна консультация специалиста.</span>
   </div>
 </footer>
+<div class="cart" id="cart" hidden>
+  <div class="wrap">
+    <div class="cart-panel" id="cart-panel" hidden>
+      <ul class="cart-list" id="cart-list"></ul>
+      <div class="cart-foot"><span>Сумма по прайсу. Точную стоимость и расписание уточнит администратор.</span><button type="button" id="cart-clear">Очистить</button></div>
+    </div>
+    <div class="cart-bar">
+      <button class="cart-sum" type="button" id="cart-sum" aria-expanded="false" aria-controls="cart-panel"><span class="cart-count" id="cart-count">0</span><span class="cart-total" id="cart-total"></span><span class="cart-more">состав</span></button>
+      <a class="btn btn-primary" id="cart-wa" href="#" target="_blank" rel="noopener">${WA_ICON} Написать в WhatsApp</a>
+    </div>
+  </div>
+</div>
 <script>${js}</script>
 </body>
 </html>

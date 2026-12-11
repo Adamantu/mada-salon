@@ -186,10 +186,44 @@ tbody tr{transition:background-color .2s}
   .cta-art{height:46%;opacity:.3}
 }
 
+/* выбор и корзина */
+.pick{font:600 .84rem/1.2 var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s,color .2s}
+.pick:active{transform:scale(.97)}
+.pick[aria-pressed="true"]{background:var(--wine);color:#fff}
+.pick .t-on,.pick[aria-pressed="true"] .t-off{display:none}
+.pick[aria-pressed="true"] .t-on{display:inline}
+.pick[aria-pressed="true"]::before{content:"✓ "}
+@media (hover:hover) and (pointer:fine){.pick:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--wine) 10%,transparent)}}
+.p-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.course>.pick,.row>.pick{margin-top:12px}
+tbody tr.sel{background:color-mix(in srgb,var(--peach) 60%,transparent)}
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:60;padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);box-shadow:0 -10px 30px rgba(86,16,38,.08);transform:translateY(0);transition:transform .45s var(--ease-out)}
+.cart[hidden]{display:block;transform:translateY(110%);visibility:hidden;transition:transform .45s var(--ease-out),visibility 0s .45s}
+.cart-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.cart-sum{display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);text-align:left;padding:0}
+.cart-count{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--rose);color:var(--wine-deep);font:700 .85rem/1 var(--sans)}
+.cart-total{font:600 1.7rem/1 var(--serif);color:var(--wine)}
+.cart-more{font-size:.8rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.cart-panel{max-height:46vh;overflow:auto;padding:18px 0 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.cart-panel[hidden]{display:none}
+.cart-list{list-style:none;padding:0;display:grid;gap:2px}
+.cart-list li{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:8px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 55%,transparent)}
+.cart-list .ci{min-width:0}
+.cart-list b{font-weight:600}
+.cart-list small{display:block;color:var(--muted)}
+.cart-list .cp{white-space:nowrap;font:500 1.15rem/1 var(--serif)}
+.cart-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}
+.cart-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 0 14px;font-size:.8rem;color:var(--muted)}
+.cart-foot button{border:0;background:none;color:var(--wine);font:600 .8rem/1 var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+body.has-cart{padding-bottom:92px}
+@media (max-width:560px){.cart-total{font-size:1.45rem}.cart-bar .btn{padding:0 18px;font-size:.88rem}.cart-more{display:none}}
+
 /* запись */
 .cta{position:relative;overflow:hidden;text-align:center;isolation:isolate}
 .cta h2{font-size:clamp(2.8rem,7vw,5.6rem);font-weight:400;letter-spacing:-.02em}
 .cta p{max-width:40ch;margin:22px auto 34px;color:var(--muted);font-size:1.1rem}
+.cta .cta-tel{margin:18px auto 0;font-size:1rem}
+.cta .cta-tel a{text-underline-offset:4px}
 
 footer{padding:36px 0 44px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
@@ -259,105 +293,120 @@ footer img{display:block;height:72px;width:auto}
           </thead>
           <tbody>
         <tr data-reveal style="--i:0">
-          <th scope="row"><span class="p-name">LPG массаж</span><span class="p-dur">35 минут</span><span class="p-desc">Аппаратный массаж: вакуум и ролики разминают ткани и разгоняют кровь и лимфу. Помогает сгладить «апельсиновую корку», убрать отёчность и сделать кожу плотнее.</span></th>
+          <th scope="row"><span class="p-name">LPG массаж</span><span class="p-dur">35 минут</span><span class="p-desc">Аппаратный массаж: вакуум и ролики разминают ткани и разгоняют кровь и лимфу. Помогает сгладить «апельсиновую корку», убрать отёчность и сделать кожу плотнее.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p0a" data-group="p0" data-name="LPG массаж" data-opt="1 процедура" data-price="15000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p0b" data-group="p0" data-name="LPG массаж" data-opt="курс, 10 сеансов" data-price="120000">Выбрать курс · 10 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">15 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">12 000 ₸</span><span class="pill">−20%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">10</span></td>
           <td data-label="Цена курса"><span class="n n-strong">120 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:1">
-          <th scope="row"><span class="p-name">Мадеротерапия</span><span class="p-dur">60 минут</span><span class="p-desc">Ручной массаж деревянными валиками и чашами. Разбивает жировые уплотнения, запускает отток лишней жидкости и помогает чётче обозначить контуры тела.</span></th>
+          <th scope="row"><span class="p-name">Мадеротерапия</span><span class="p-dur">60 минут</span><span class="p-desc">Ручной массаж деревянными валиками и чашами. Разбивает жировые уплотнения, запускает отток лишней жидкости и помогает чётче обозначить контуры тела.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p1a" data-group="p1" data-name="Мадеротерапия" data-opt="1 процедура" data-price="20000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p1b" data-group="p1" data-name="Мадеротерапия" data-opt="курс, 10 сеансов" data-price="150000">Выбрать курс · 10 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">20 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">15 000 ₸</span><span class="pill">−25%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">10</span></td>
           <td data-label="Цена курса"><span class="n n-strong">150 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:2">
-          <th scope="row"><span class="p-name">Вакуумный массаж</span><span class="p-dur">30–40 минут</span><span class="p-desc">Вакуумные насадки мягко втягивают кожу и усиливают кровоток в тканях. Помогает при целлюлите и отёках, выравнивает рельеф кожи.</span></th>
+          <th scope="row"><span class="p-name">Вакуумный массаж</span><span class="p-dur">30–40 минут</span><span class="p-desc">Вакуумные насадки мягко втягивают кожу и усиливают кровоток в тканях. Помогает при целлюлите и отёках, выравнивает рельеф кожи.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p2a" data-group="p2" data-name="Вакуумный массаж" data-opt="1 процедура" data-price="10000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p2b" data-group="p2" data-name="Вакуумный массаж" data-opt="курс, 5 сеансов" data-price="40000">Выбрать курс · 5 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">10 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">8 000 ₸</span><span class="pill">−20%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">5</span></td>
           <td data-label="Цена курса"><span class="n n-strong">40 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:3">
-          <th scope="row"><span class="p-name">Субдермальный массаж</span><span class="p-dur">30–40 минут</span><span class="p-desc">Глубокий аппаратный массаж, который работает с подкожным слоем. Разрабатывает плотные участки жировой ткани и улучшает рельеф кожи.</span></th>
+          <th scope="row"><span class="p-name">Субдермальный массаж</span><span class="p-dur">30–40 минут</span><span class="p-desc">Глубокий аппаратный массаж, который работает с подкожным слоем. Разрабатывает плотные участки жировой ткани и улучшает рельеф кожи.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p3a" data-group="p3" data-name="Субдермальный массаж" data-opt="1 процедура" data-price="10000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p3b" data-group="p3" data-name="Субдермальный массаж" data-opt="курс, 5 сеансов" data-price="40000">Выбрать курс · 5 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">10 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">8 000 ₸</span><span class="pill">−20%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">5</span></td>
           <td data-label="Цена курса"><span class="n n-strong">40 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:0">
-          <th scope="row"><span class="p-name">Лазерный липолиз</span><span class="p-dur">30 минут</span><span class="p-desc">Лазер малой мощности воздействует на жировые клетки и помогает им отдать содержимое. Уменьшает локальные жировые отложения на животе, бёдрах и боках.</span></th>
+          <th scope="row"><span class="p-name">Лазерный липолиз</span><span class="p-dur">30 минут</span><span class="p-desc">Лазер малой мощности воздействует на жировые клетки и помогает им отдать содержимое. Уменьшает локальные жировые отложения на животе, бёдрах и боках.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p4a" data-group="p4" data-name="Лазерный липолиз" data-opt="1 процедура" data-price="7000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p4b" data-group="p4" data-name="Лазерный липолиз" data-opt="курс, 5 сеансов" data-price="25000">Выбрать курс · 5 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">7 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">5 000 ₸</span><span class="pill">−29%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">5</span></td>
           <td data-label="Цена курса"><span class="n n-strong">25 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:1">
-          <th scope="row"><span class="p-name">РФ лифтинг тела</span><span class="p-dur">30 минут</span><span class="p-desc">Радиочастотный ток прогревает глубокие слои кожи и запускает выработку собственного коллагена. Кожа подтягивается, становится плотнее и упруже.</span></th>
+          <th scope="row"><span class="p-name">РФ лифтинг тела</span><span class="p-dur">30 минут</span><span class="p-desc">Радиочастотный ток прогревает глубокие слои кожи и запускает выработку собственного коллагена. Кожа подтягивается, становится плотнее и упруже.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p5a" data-group="p5" data-name="РФ лифтинг тела" data-opt="1 процедура" data-price="9000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p5b" data-group="p5" data-name="РФ лифтинг тела" data-opt="курс, 6 сеансов" data-price="42000">Выбрать курс · 6 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">9 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">7 000 ₸</span><span class="pill">−22%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">6</span></td>
           <td data-label="Цена курса"><span class="n n-strong">42 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:2">
-          <th scope="row"><span class="p-name">Ультразвуковая кавитация</span><span class="p-dur">30 минут</span><span class="p-desc">Ультразвук создаёт в жировой ткани микропузырьки, которые разрушают оболочки жировых клеток. Организм выводит их естественным путём, и объёмы в проблемных зонах уменьшаются.</span></th>
+          <th scope="row"><span class="p-name">Ультразвуковая кавитация</span><span class="p-dur">30 минут</span><span class="p-desc">Ультразвук создаёт в жировой ткани микропузырьки, которые разрушают оболочки жировых клеток. Организм выводит их естественным путём, и объёмы в проблемных зонах уменьшаются.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p6a" data-group="p6" data-name="Ультразвуковая кавитация" data-opt="1 процедура" data-price="9000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p6b" data-group="p6" data-name="Ультразвуковая кавитация" data-opt="курс, 6 сеансов" data-price="42000">Выбрать курс · 6 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">9 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">7 000 ₸</span><span class="pill">−22%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">6</span></td>
           <td data-label="Цена курса"><span class="n n-strong">42 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:3">
-          <th scope="row"><span class="p-name">Точечный лифтинг</span><span class="p-dur">30 минут</span><span class="p-desc">Прицельная работа по отдельным зонам, где кожа потеряла упругость. Подтягивает контур и улучшает тонус кожи.</span></th>
+          <th scope="row"><span class="p-name">Точечный лифтинг</span><span class="p-dur">30 минут</span><span class="p-desc">Прицельная работа по отдельным зонам, где кожа потеряла упругость. Подтягивает контур и улучшает тонус кожи.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p7a" data-group="p7" data-name="Точечный лифтинг" data-opt="1 процедура" data-price="6000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p7b" data-group="p7" data-name="Точечный лифтинг" data-opt="курс, 10 сеансов" data-price="40000">Выбрать курс · 10 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">6 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">4 000 ₸</span><span class="pill">−33%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">10</span></td>
           <td data-label="Цена курса"><span class="n n-strong">40 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:0">
-          <th scope="row"><span class="p-name">Миостимуляция</span><span class="p-dur">30 минут</span><span class="p-desc">Лёгкие электрические импульсы заставляют мышцы сокращаться, как при тренировке. Укрепляет мышцы, улучшает тонус и форму тела.</span></th>
+          <th scope="row"><span class="p-name">Миостимуляция</span><span class="p-dur">30 минут</span><span class="p-desc">Лёгкие электрические импульсы заставляют мышцы сокращаться, как при тренировке. Укрепляет мышцы, улучшает тонус и форму тела.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p8a" data-group="p8" data-name="Миостимуляция" data-opt="1 процедура" data-price="6000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p8b" data-group="p8" data-name="Миостимуляция" data-opt="курс, 10 сеансов" data-price="40000">Выбрать курс · 10 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">6 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">4 000 ₸</span><span class="pill">−33%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">10</span></td>
           <td data-label="Цена курса"><span class="n n-strong">40 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:1">
-          <th scope="row"><span class="p-name">Прессотерапия</span><span class="p-dur">30 минут</span><span class="p-desc">Воздушные манжеты волнами сжимают ткани и гонят лимфу. Снимает отёки и тяжесть в ногах, ускоряет вывод лишней жидкости.</span></th>
+          <th scope="row"><span class="p-name">Прессотерапия</span><span class="p-dur">30 минут</span><span class="p-desc">Воздушные манжеты волнами сжимают ткани и гонят лимфу. Снимает отёки и тяжесть в ногах, ускоряет вывод лишней жидкости.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p9a" data-group="p9" data-name="Прессотерапия" data-opt="1 процедура" data-price="6000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p9b" data-group="p9" data-name="Прессотерапия" data-opt="курс, 10 сеансов" data-price="40000">Выбрать курс · 10 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">6 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">4 000 ₸</span><span class="pill">−33%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">10</span></td>
           <td data-label="Цена курса"><span class="n n-strong">40 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:2">
-          <th scope="row"><span class="p-name">Фитотерапия</span><span class="p-dur">30 минут</span><span class="p-desc">Травяные составы и тепло расслабляют тело и ускоряют обмен веществ. Помогает снять отёчность и подготовить кожу к другим процедурам.</span></th>
+          <th scope="row"><span class="p-name">Фитотерапия</span><span class="p-dur">30 минут</span><span class="p-desc">Травяные составы и тепло расслабляют тело и ускоряют обмен веществ. Помогает снять отёчность и подготовить кожу к другим процедурам.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p10a" data-group="p10" data-name="Фитотерапия" data-opt="1 процедура" data-price="6000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p10b" data-group="p10" data-name="Фитотерапия" data-opt="курс, 3 сеанса" data-price="12000">Выбрать курс · 3 сеанса</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">6 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">4 000 ₸</span><span class="pill">−33%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">3</span></td>
           <td data-label="Цена курса"><span class="n n-strong">12 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:3">
-          <th scope="row"><span class="p-name">СПА капсула</span><span class="p-dur">30 минут</span><ul class="p-list"><li>Выводит токсины и лишнюю жидкость</li><li>Улучшает микроциркуляцию крови</li><li>Снимает напряжение в мышцах</li><li>Помогает снять стресс</li><li>Очищает и омолаживает кожу</li><li>Сжигает калории</li><li>Стимулирует потерю веса</li></ul></th>
+          <th scope="row"><span class="p-name">СПА капсула</span><span class="p-dur">30 минут</span><ul class="p-list"><li>Выводит токсины и лишнюю жидкость</li><li>Улучшает микроциркуляцию крови</li><li>Снимает напряжение в мышцах</li><li>Помогает снять стресс</li><li>Очищает и омолаживает кожу</li><li>Сжигает калории</li><li>Стимулирует потерю веса</li></ul>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p11a" data-group="p11" data-name="СПА капсула" data-opt="1 процедура" data-price="6000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p11b" data-group="p11" data-name="СПА капсула" data-opt="курс, 3 сеанса" data-price="12000">Выбрать курс · 3 сеанса</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">6 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">4 000 ₸</span><span class="pill">−33%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">3</span></td>
           <td data-label="Цена курса"><span class="n n-strong">12 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:0">
-          <th scope="row"><span class="p-name">Виски-пеленание (бандажное обёртывание)</span><span class="p-dur">1,5 часа</span><span class="p-desc">Бинты, пропитанные активным составом, плотно облегают тело. Хорошо снимает отёчность, помогает уменьшить объёмы и подтягивает кожу.</span></th>
+          <th scope="row"><span class="p-name">Виски-пеленание (бандажное обёртывание)</span><span class="p-dur">1,5 часа</span><span class="p-desc">Бинты, пропитанные активным составом, плотно облегают тело. Хорошо снимает отёчность, помогает уменьшить объёмы и подтягивает кожу.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p12a" data-group="p12" data-name="Виски-пеленание (бандажное обёртывание)" data-opt="1 процедура" data-price="30000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p12b" data-group="p12" data-name="Виски-пеленание (бандажное обёртывание)" data-opt="курс, 4 сеанса" data-price="100000">Выбрать курс · 4 сеанса</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">30 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">25 000 ₸</span><span class="pill">−17%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">4</span></td>
           <td data-label="Цена курса"><span class="n n-strong">100 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:1">
-          <th scope="row"><span class="p-name">Бразильская попка</span><span class="p-dur">30 минут</span><span class="p-desc">Комплекс процедур для ягодиц. Подтягивает кожу, подчёркивает форму и улучшает упругость.</span></th>
+          <th scope="row"><span class="p-name">Бразильская попка</span><span class="p-dur">30 минут</span><span class="p-desc">Комплекс процедур для ягодиц. Подтягивает кожу, подчёркивает форму и улучшает упругость.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p13a" data-group="p13" data-name="Бразильская попка" data-opt="1 процедура" data-price="9000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p13b" data-group="p13" data-name="Бразильская попка" data-opt="курс, 5 сеансов" data-price="35000">Выбрать курс · 5 сеансов</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">9 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">7 000 ₸</span><span class="pill">−22%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">5</span></td>
           <td data-label="Цена курса"><span class="n n-strong">35 000 ₸</span></td>
         </tr>
         <tr data-reveal style="--i:2">
-          <th scope="row"><span class="p-name">Микровейв</span><span class="p-dur">30–60 минут</span><span class="p-desc">Микроволны прогревают глубокие слои и воздействуют на жировые отложения. Подтягивает кожу и уменьшает локальные объёмы.</span></th>
+          <th scope="row"><span class="p-name">Микровейв</span><span class="p-dur">30–60 минут</span><span class="p-desc">Микроволны прогревают глубокие слои и воздействуют на жировые отложения. Подтягивает кожу и уменьшает локальные объёмы.</span>
+            <span class="p-pick"><button class="pick" type="button" aria-pressed="false" data-id="p14a" data-group="p14" data-name="Микровейв" data-opt="1 процедура" data-price="15000">Выбрать 1 процедуру</button><button class="pick" type="button" aria-pressed="false" data-id="p14b" data-group="p14" data-name="Микровейв" data-opt="курс, 3 сеанса" data-price="36000">Выбрать курс · 3 сеанса</button></span></th>
           <td data-label="За 1 процедуру"><span class="n">15 000 ₸</span></td>
           <td data-label="В курсе"><span class="n">12 000 ₸</span><span class="pill">−20%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">3</span></td>
@@ -380,72 +429,84 @@ footer img{display:block;height:72px;width:auto}
           
           <p class="r-price"><span class="now">25 000 ₸</span></p>
           <p class="c-desc">Точечный лифтинг, кавитация, миостимуляция, лазерный липолиз, вакуумный массаж, горячий вакуум, микровэйв, субдермальный массаж. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c0" data-group="c0" data-name="Красивый живот" data-opt="3 сеанса" data-price="25000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:1">
           <p class="r-label"><b>Экспресс курс</b> — 3 сеанса по 3–4 процедуры</p>
           <p class="c-note">по времени 1,5–2 часа</p>
           <p class="r-price"><span class="now">50 000 ₸</span></p>
           
+          <button class="pick" type="button" aria-pressed="false" data-id="c1" data-group="c1" data-name="Экспресс курс" data-opt="3 сеанса по 3–4 процедуры" data-price="50000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:0">
           <p class="r-label"><b>Знакомство</b> — 5 дней · 15 процедур</p>
           
           <p class="r-price"><span class="now">80 000 ₸</span></p>
           <p class="c-desc">Кавитация, прессотерапия, миостимуляция, лазерный липолиз, РФ лифтинг тела, фитотерапия, обёртывание, вакуумный массаж, субдермальный массаж, точечный лифтинг. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c2" data-group="c2" data-name="Знакомство" data-opt="5 дней · 15 процедур" data-price="80000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:1">
           <p class="r-label"><b>Плоский живот</b> — 10 сеансов</p>
           
           <p class="r-price"><span class="now">96 000 ₸</span><span class="was">вместо 120 000 ₸</span><span class="pill">−20%</span></p>
           <p class="c-desc">Точечный лифтинг, кавитация, миостимуляция, лазерный липолиз, вакуумный массаж, горячий вакуум, микровэйв, субдермальный массаж. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c3" data-group="c3" data-name="Плоский живот" data-opt="10 сеансов" data-price="96000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:0">
           <p class="r-label"><b>Стандарт</b> — 10 дней · 30 процедур</p>
           
           <p class="r-price"><span class="now">144 000 ₸</span><span class="was">вместо 160 000 ₸</span><span class="pill">−10%</span></p>
           <p class="c-desc">Кавитация, прессотерапия, миостимуляция, лазерный липолиз, РФ лифтинг тела, фитотерапия, обёртывание, вакуумный массаж, субдермальный массаж, точечный лифтинг. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c4" data-group="c4" data-name="Стандарт" data-opt="10 дней · 30 процедур" data-price="144000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:1">
           <p class="r-label"><b>Антицеллюлитный</b> — 15 сеансов · 30–35 процедур</p>
           <p class="c-note">Процедуры проводятся на ноги и ягодицы</p>
           <p class="r-price"><span class="now">168 000 ₸</span><span class="was">вместо 240 000 ₸</span><span class="pill">−30%</span></p>
           <p class="c-desc">LPG массаж, кавитация, прессотерапия, миостимуляция, лазерный липолиз, РФ лифтинг тела, фитотерапия, обёртывание, вакуумный массаж, субдермальный массаж, точечный лифтинг. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c5" data-group="c5" data-name="Антицеллюлитный" data-opt="15 сеансов · 30–35 процедур" data-price="168000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:0">
           <p class="r-label"><b>Прощай пивной животик</b> — 12 сеансов</p>
           
           <p class="r-price"><span class="now">187 000 ₸</span><span class="was">вместо 220 000 ₸</span><span class="pill">−15%</span></p>
           <p class="c-desc">Прессотерапия, кавитация, миостимуляция, фитотерапия, обёртывание, лазерный липолиз, вакуумный массаж, горячий вакуум, микровэйв, роликовый массаж. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c6" data-group="c6" data-name="Прощай пивной животик" data-opt="12 сеансов" data-price="187000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:1">
           <p class="r-label"><b>Восстановление после родов</b> — 15 сеансов · 45 процедур</p>
           
           <p class="r-price"><span class="now">192 000 ₸</span><span class="was">вместо 240 000 ₸</span><span class="pill">−20%</span></p>
           <p class="c-desc">LPG массаж, прессотерапия, миостимуляция, лазерный липолиз, фитотерапия, обёртывание, вакуумный массаж, субдермальный массаж, точечный лифтинг, микровейв, кавитация, РФ лифтинг тела. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c7" data-group="c7" data-name="Восстановление после родов" data-opt="15 сеансов · 45 процедур" data-price="192000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:0">
           <p class="r-label"><b>Интенсив</b> — 15 дней · 45 процедур</p>
           
           <p class="r-price"><span class="now">204 000 ₸</span><span class="was">вместо 240 000 ₸</span><span class="pill">−15%</span></p>
           <p class="c-desc">LPG массаж, кавитация, прессотерапия, миостимуляция, лазерный липолиз, РФ лифтинг тела, фитотерапия, обёртывание, вакуумный массаж, субдермальный массаж, точечный лифтинг. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c8" data-group="c8" data-name="Интенсив" data-opt="15 дней · 45 процедур" data-price="204000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:1">
           <p class="r-label"><b>Супер микс</b> — 20 дней · 60 процедур</p>
           
           <p class="r-price"><span class="now">256 000 ₸</span><span class="was">вместо 320 000 ₸</span><span class="pill">−20%</span></p>
           <p class="c-desc">LPG массаж, кавитация, микровейв, прессотерапия, миостимуляция, лазерный липолиз, РФ лифтинг тела, фитотерапия, обёртывание, вакуумный массаж, субдермальный массаж, точечный лифтинг. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c9" data-group="c9" data-name="Супер микс" data-opt="20 дней · 60 процедур" data-price="256000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:0">
           <p class="r-label"><b>Идеальное тело</b> — 30 дней · 90 процедур</p>
           
           <p class="r-price"><span class="now">336 000 ₸</span><span class="was">вместо 480 000 ₸</span><span class="pill">−30%</span></p>
           <p class="c-desc">LPG массаж, кавитация, микровейв, мадеротерапия, прессотерапия, миостимуляция, лазерный липолиз, РФ лифтинг тела, фитотерапия, обёртывание, вакуумный массаж, субдермальный массаж, точечный лифтинг. Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c10" data-group="c10" data-name="Идеальное тело" data-opt="30 дней · 90 процедур" data-price="336000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
         <li class="course" data-reveal style="--i:1">
           <p class="r-label"><b>VIP</b> — 3 календарных месяца посещений</p>
           <p class="c-note">5 дней в неделю</p>
           <p class="r-price"><span class="now">432 000 ₸</span><span class="was">вместо 1 440 000 ₸</span><span class="pill">−70%</span></p>
           <p class="c-desc">Процедуры назначаются индивидуально.</p>
+          <button class="pick" type="button" aria-pressed="false" data-id="c11" data-group="c11" data-name="VIP" data-opt="3 календарных месяца посещений" data-price="432000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
         </li>
       </ul>
     </div>
@@ -461,18 +522,22 @@ footer img{display:block;height:72px;width:auto}
           <li class="row" data-reveal style="--i:0">
             <p class="r-label">1 месяц —</p>
             <p class="r-price"><span class="now" data-count="150000">150 000 ₸</span><span class="was">вместо 240 000 ₸</span></p>
+            <button class="pick" type="button" aria-pressed="false" data-id="u0" data-group="u0" data-name="Безлимит" data-opt="1 месяц" data-price="150000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
           </li>
           <li class="row" data-reveal style="--i:1">
             <p class="r-label">3 месяца —</p>
             <p class="r-price"><span class="now" data-count="336000">336 000 ₸</span><span class="was">вместо 432 000 ₸</span></p>
+            <button class="pick" type="button" aria-pressed="false" data-id="u1" data-group="u1" data-name="Безлимит" data-opt="3 месяца" data-price="336000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
           </li>
           <li class="row" data-reveal style="--i:2">
             <p class="r-label">6 месяцев —</p>
             <p class="r-price"><span class="now" data-count="449000">449 000 ₸</span><span class="was">вместо 864 000 ₸</span></p>
+            <button class="pick" type="button" aria-pressed="false" data-id="u2" data-group="u2" data-name="Безлимит" data-opt="6 месяцев" data-price="449000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
           </li>
           <li class="row" data-reveal style="--i:3">
             <p class="r-label">12 месяцев —</p>
             <p class="r-price"><span class="now" data-count="595000">595 000 ₸</span><span class="was">вместо 1 741 000 ₸</span></p>
+            <button class="pick" type="button" aria-pressed="false" data-id="u3" data-group="u3" data-name="Безлимит" data-opt="12 месяцев" data-price="595000"><span class="t-off">Выбрать</span><span class="t-on">Выбрано</span></button>
           </li>
         </ol>
         <div class="unl-info" data-reveal>
@@ -488,8 +553,8 @@ footer img{display:block;height:72px;width:auto}
     <div class="wrap">
       <h2 id="h-book">Запишитесь в Mada</h2>
       <p>Напишите нам — подскажем, какие процедуры и какой курс подойдут именно вам.</p>
-      <!-- TODO: заменить на реальный контакт (WhatsApp / Instagram / телефон) -->
-      <a class="btn btn-primary" href="mailto:hello@mada.example">Написать в Mada</a>
+      <a class="btn btn-primary" href="https://wa.me/77000800845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Mada." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.27-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.12c-.25.7-1.45 1.34-2 1.4-.52.06-1.17.09-1.9-.12a17 17 0 0 1-1.72-.64c-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.12s.78-2.2 1.05-2.5c.28-.3.6-.38.8-.38h.58c.19 0 .43-.07.67.5.25.6.85 2.08.92 2.23.08.15.12.33.02.52-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.14 1 2.1 1.32 2.4 1.47.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.76.83 2.06.98.3.15.5.23.57.35.08.13.08.73-.17 1.43Z"/></svg> Написать в WhatsApp</a>
+      <p class="cta-tel"><a href="tel:+77000800845">+7 700 080 0845</a></p>
     </div>
   </section>
 </main>
@@ -500,6 +565,18 @@ footer img{display:block;height:72px;width:auto}
     <span>Процедуры назначаются индивидуально. Есть противопоказания, нужна консультация специалиста.</span>
   </div>
 </footer>
+<div class="cart" id="cart" hidden>
+  <div class="wrap">
+    <div class="cart-panel" id="cart-panel" hidden>
+      <ul class="cart-list" id="cart-list"></ul>
+      <div class="cart-foot"><span>Сумма по прайсу. Точную стоимость и расписание уточнит администратор.</span><button type="button" id="cart-clear">Очистить</button></div>
+    </div>
+    <div class="cart-bar">
+      <button class="cart-sum" type="button" id="cart-sum" aria-expanded="false" aria-controls="cart-panel"><span class="cart-count" id="cart-count">0</span><span class="cart-total" id="cart-total"></span><span class="cart-more">состав</span></button>
+      <a class="btn btn-primary" id="cart-wa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.27-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.12c-.25.7-1.45 1.34-2 1.4-.52.06-1.17.09-1.9-.12a17 17 0 0 1-1.72-.64c-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.12s.78-2.2 1.05-2.5c.28-.3.6-.38.8-.38h.58c.19 0 .43-.07.67.5.25.6.85 2.08.92 2.23.08.15.12.33.02.52-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.14 1 2.1 1.32 2.4 1.47.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.76.83 2.06.98.3.15.5.23.57.35.08.13.08.73-.17 1.43Z"/></svg> Написать в WhatsApp</a>
+    </div>
+  </div>
+</div>
 <script>
 document.documentElement.classList.add('js');
 const bar=document.querySelector('.top');
@@ -513,6 +590,34 @@ const countUp=el=>{
   requestAnimationFrame(tick);
 };
 const show=el=>{el.classList.add('in');if(!calm)el.querySelectorAll('[data-count]').forEach(countUp)};
+const WA='77000800845';
+const sel=new Map();
+const cart=document.getElementById('cart'),list=document.getElementById('cart-list'),panel=document.getElementById('cart-panel'),sumBtn=document.getElementById('cart-sum'),wa=document.getElementById('cart-wa');
+const plain=n=>fmt(n).replace(/ /g,' ');
+const render=()=>{
+  const all=[...sel.values()],total=all.reduce((a,x)=>a+x.price,0);
+  document.querySelectorAll('.pick').forEach(b=>{const on=sel.has(b.dataset.id);b.setAttribute('aria-pressed',on);const r=b.closest('tr');if(r)r.classList.toggle('sel',!!r.querySelector('.pick[aria-pressed="true"]'))});
+  cart.hidden=!all.length;document.body.classList.toggle('has-cart',all.length>0);
+  document.getElementById('cart-count').textContent=all.length;
+  document.getElementById('cart-total').textContent=fmt(total);
+  list.innerHTML='';
+  all.forEach(x=>{const li=document.createElement('li');li.innerHTML='<span class="ci"><b></b><small></small></span><span class="cp"></span><button class="cart-x" type="button" aria-label="Убрать">×</button>';
+    li.querySelector('b').textContent=x.name;li.querySelector('small').textContent=x.opt;li.querySelector('.cp').textContent=fmt(x.price);
+    li.querySelector('.cart-x').onclick=()=>{sel.delete(x.id);render()};list.appendChild(li)});
+  const msg='Здравствуйте! Хочу записаться в Mada.'+(all.length?'\n\nВыбрано:\n'+all.map((x,i)=>(i+1)+'. '+x.name+' — '+x.opt+' — '+plain(x.price)).join('\n')+'\n\nИтого по прайсу: '+plain(total):'');
+  wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  if(!all.length){panel.hidden=true;sumBtn.setAttribute('aria-expanded','false')}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.pick');if(!b)return;
+  const d=b.dataset,was=sel.has(d.id);
+  sel.forEach((v,k)=>{if(v.group===d.group)sel.delete(k)});
+  if(!was)sel.set(d.id,{id:d.id,group:d.group,name:d.name,opt:d.opt,price:+d.price});
+  render();
+});
+sumBtn.onclick=()=>{const o=panel.hidden;panel.hidden=!o;sumBtn.setAttribute('aria-expanded',o)};
+document.getElementById('cart-clear').onclick=()=>{sel.clear();render()};
+render();
 const items=document.querySelectorAll('[data-reveal],[data-draw]');
 if(calm||!('IntersectionObserver' in window)){items.forEach(e=>e.classList.add('in'))}
 else{
