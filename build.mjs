@@ -85,7 +85,7 @@ const about = {
   "Миостимуляция": "Лёгкие электрические импульсы заставляют мышцы сокращаться, как при тренировке. Укрепляет мышцы, улучшает тонус и форму тела.",
   "Прессотерапия": "Воздушные манжеты волнами сжимают ткани и гонят лимфу. Снимает отёки и тяжесть в ногах, ускоряет вывод лишней жидкости.",
   "Фитотерапия": "Травяные составы и тепло расслабляют тело и ускоряют обмен веществ. Помогает снять отёчность и подготовить кожу к другим процедурам.",
-  "СПА капсула": "Вы лежите в закрытой капсуле, где работают тепло и пар с ароматическими маслами или травяными составами. Расслабляет, раскрывает поры, усиливает потоотделение, помогает снять отёчность и улучшает состояние кожи.",
+  "СПА капсула": ["Выводит токсины и лишнюю жидкость", "Улучшает микроциркуляцию крови", "Снимает напряжение в мышцах", "Помогает снять стресс", "Очищает и омолаживает кожу", "Сжигает калории", "Стимулирует потерю веса"],
   "Виски-пеленание (бандажное обёртывание)": "Бинты, пропитанные активным составом, плотно облегают тело. Хорошо снимает отёчность, помогает уменьшить объёмы и подтягивает кожу.",
   "Бразильская попка": "Комплекс процедур для ягодиц. Подтягивает кожу, подчёркивает форму и улучшает упругость.",
   "Микровейв": "Микроволны прогревают глубокие слои и воздействуют на жировые отложения. Подтягивает кожу и уменьшает локальные объёмы."
@@ -95,7 +95,7 @@ const procRows = procedures.map(([n, dur, one, inCourse, cnt, total], i) => {
   const off = Math.round((1 - inCourse / one) * 100);
   return `
         <tr data-reveal style="--i:${i % 4}">
-          <th scope="row"><span class="p-name">${esc(n)}</span><span class="p-dur">${esc(dur)}</span><span class="p-desc">${esc(about[n])}</span></th>
+          <th scope="row"><span class="p-name">${esc(n)}</span><span class="p-dur">${esc(dur)}</span>${Array.isArray(about[n]) ? `<ul class="p-list">${about[n].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<span class="p-desc">${esc(about[n])}</span>`}</th>
           <td data-label="За 1 процедуру"><span class="n">${money(one)}</span></td>
           <td data-label="В курсе"><span class="n">${money(inCourse)}</span><span class="pill">−${off}%</span></td>
           <td data-label="Кол-во сеансов за курс"><span class="n">${cnt}</span></td>
@@ -237,6 +237,9 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .p-name{display:block;font:500 1.4rem/1.15 var(--serif);max-width:24ch}
 .p-dur{display:block;margin-top:4px;font:italic 400 .98rem/1.2 var(--serif);color:var(--muted)}
 .p-desc{display:block;margin-top:10px;max-width:46ch;font:400 .92rem/1.55 var(--sans);color:var(--muted);white-space:normal}
+.p-list{list-style:none;padding:0;margin-top:10px;display:grid;gap:3px;font:400 .92rem/1.5 var(--sans);color:var(--muted);white-space:normal}
+.p-list li{padding-left:16px;position:relative}
+.p-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
 .n{font:500 1.5rem/1 var(--serif)}
 .n-strong{color:var(--wine);font-weight:600}
 .pill{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:999px;background:var(--rose);color:var(--wine-deep);font:700 .74rem/1.3 var(--sans);vertical-align:middle;font-feature-settings:"lnum" 1}
